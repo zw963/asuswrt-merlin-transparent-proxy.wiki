@@ -355,9 +355,36 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 1. 请拔掉 U 盘后, 重启路由器, 如果可以进入管理界面, 格式化 jffs 分区重来.
 2. 点按路由器的重置按钮(按住不放几秒钟), 重置整个路由器.
 
-## 基本思路
+## 添加用户自定义白名单以及路由器端 dnscrypt-proxy 配置文件
 
-看 [这个](https://github.com/shadowsocks/shadowsocks-libev/issues/1666) issue.
+白名单文件可以在路由器内 /opt/etc 下创建, 也可以在部署前, 项目 route/opt/etc/ 下创建.
+
+ip 白名单示例:
+
+```
+╰─ $ cat route/opt/etc/user_ip_whitelist.txt 
+81.4.123.217 # entware 的地址
+```
+
+域名白名单示例:
+```
+ ╰─ $ cat route/opt/etc/user_domain_name_whitelist.txt 
+pkg.entware.net
+raw.githubusercontent.com
+```
+
+dnscrypt-proxy 配置文件示例:
+
+```
+ ╰─ $ cat route/opt/etc/dnscrypt-proxy.sh 
+resolver_address_with_port='服务器地址:端口'
+provider_name='2.dnscrypt-cert.domain.com'  # 这个写死
+
+# 下面的签名替换为你自己的.
+provider_key='3750:AED7:CEAB:DA91:137A:AFCD:3330:AEAA:2FEB:22AB:07FB:KVCE:3E72:31A3:5F1E:FE78'
+```
+
+
 
 ## 感谢
 
