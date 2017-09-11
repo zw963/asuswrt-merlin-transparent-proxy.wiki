@@ -364,6 +364,7 @@ ip 白名单示例:
 ```
 ╰─ $ cat route/opt/etc/user_ip_whitelist.txt 
 81.4.123.217 # entware 的地址
+151.101.72.133 # raw.githubusercontent.com
 ```
 
 域名白名单示例:
