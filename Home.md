@@ -174,108 +174,24 @@ $ ./ss+udprelay admin@192.168.50.1
 
 如果还上不了, 可能部署或配置文件出了问题.
 
-下面是 ss+chinadns 安装成功输出示例:
+下面是 ss+dnsmasq+dnscrypt 安装成功输出示例, 供部署参考.
 
 ```
-╰─ $ ./ss+chinadns admin@192.168.50.1
+╰─ $ ./ss+dnsmasq+dnscrypt admin@192.168.50.1
 rsync is not installed in remote host, fallback to use scp command.
-foreign_domains.conf                                                                                                                                        100%   34    13.8KB/s   00:00    
-iptables.sh                                                                                                                                                 100% 4496     1.5MB/s   00:00    
-iptables_disable.sh                                                                                                                                         100%  358   147.3KB/s   00:00    
-patch_dnsmasq                                                                                                                                               100%  389   161.4KB/s   00:00    
-restart_dnsmasq                                                                                                                                             100%   84    21.8KB/s   00:00    
-shadowsocks.json                                                                                                                                            100%  195    80.3KB/s   00:00    
-S22ss-tunnel                                                                                                                                                100%  261   100.0KB/s   00:00    
-localips                                                                                                                                                    100%  265   114.4KB/s   00:00    
-update_ip_whitelist                                                                                                                                         100%  488   191.0KB/s   00:00    
-chinadns_chnroute.txt                                                                                                                                       100%  121KB   3.6MB/s   00:00    
-remote host missing bash, try to install it...
-Installing bash (4.3.42-1a) to root...
-Downloading http://pkg.entware.net/binaries/armv7/bash_4.3.42-1a_armv7soft.ipk
-Installing libncurses (6.0-1c) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libncurses_6.0-1c_armv7soft.ipk
-Installing libncursesw (6.0-1c) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libncursesw_6.0-1c_armv7soft.ipk
-Configuring libncursesw.
-Configuring libncurses.
-Configuring bash.
-***********************************************************
-Remote deploy scripts is started !!
-***********************************************************
-Downloading http://pkg.entware.net/binaries/armv7/Packages.gz
-Updated list of available packages in /opt/var/opkg-lists/packages
-Package libc (2.23-6) installed in root is up to date.
-Package libssp (6.3.0-6) installed in root is up to date.
-Installing libev (4.22-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libev_4.22-1_armv7soft.ipk
-Installing libmbedtls (2.4.2-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libmbedtls_2.4.2-1_armv7soft.ipk
-Installing libpcre (8.40-2) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libpcre_8.40-2_armv7soft.ipk
-Package libpthread (2.23-6) installed in root is up to date.
-Installing libsodium (1.0.12-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libsodium_1.0.12-1_armv7soft.ipk
-Installing haveged (1.9.1-5) to root...
-Downloading http://pkg.entware.net/binaries/armv7/haveged_1.9.1-5_armv7soft.ipk
-Installing libhavege (1.9.1-5) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libhavege_1.9.1-5_armv7soft.ipk
-Installing zlib (1.2.11-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/zlib_1.2.11-1_armv7soft.ipk
-Installing libopenssl (1.0.2k-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libopenssl_1.0.2k-1_armv7soft.ipk
-Configuring libev.
-Configuring libpcre.
-Configuring libmbedtls.
-Configuring libsodium.
-Configuring libhavege.
-Configuring haveged.
-Configuring zlib.
-Configuring libopenssl.
-Installing shadowsocks-libev (3.0.6-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/shadowsocks-libev_3.0.6-1_armv7soft.ipk
-Installing libudns (0.4-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libudns_0.4-1_armv7soft.ipk
-Collected errors:
- * resolve_conffiles: Existing conffile /opt/etc/shadowsocks.json is different from the conffile in the new package. The new conffile will be placed at /opt/etc/shadowsocks.json-opkg.
-Configuring libudns.
-Configuring shadowsocks-libev.
-Installing chinadns (1.3.2-20150812-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/chinadns_1.3.2-20150812-1_armv7soft.ipk
-Collected errors:
- * resolve_conffiles: Existing conffile /opt/etc/chinadns_chnroute.txt is different from the conffile in the new package. The new conffile will be placed at /opt/etc/chinadns_chnroute.txt-opkg.
-Configuring chinadns.
-skip install iptables
-`"local_address":"192.168.50.1",' is replaced with `"local_address":"192.168.50.1",' for /opt/etc/shadowsocks.json
-`UPSTREAM_PORT' is replaced with `5356' for /opt/etc/dnsmasq.d/foreign_domains.conf
-`5353' is replaced with `5356 -b 127.0.0.1 -s 114.114.114.114,127.0.0.1:1082,8.8.4.4' for /opt/etc/init.d/S56chinadns
-`ss-local' is replaced with `ss-redir' for /opt/etc/init.d/S22shadowsocks
- Checking chinadns...              dead. 
- Checking ss-tunnel...              dead. 
- Checking ss-redir...              dead. 
- Checking haveged...              dead. 
- Starting haveged...              done. 
- Starting ss-redir...              done. 
- Starting ss-tunnel...              done. 
- Starting chinadns...              done. 
-dnsmasq: syntax check OK.
-Applying iptables rule ...
-ss-redir not enable udp redir!
-```
-
-下面是 ss+udprelay 安装成功示例:
-
-```
-╰─ $ ./ss+udprelay admin@192.168.50.1
-rsync is not installed in remote host, fallback to use scp command.
-foreign_domains.conf                                                                                                                                        100%   34    13.9KB/s   00:00    
-iptables.sh                                                                                                                                                 100% 4534     1.3MB/s   00:00    
-iptables_disable.sh                                                                                                                                         100%  358   141.2KB/s   00:00    
-patch_dnsmasq                                                                                                                                               100%  389   155.5KB/s   00:00    
-restart_dnsmasq                                                                                                                                             100%   84    36.6KB/s   00:00    
-shadowsocks.json                                                                                                                                            100%  195    68.1KB/s   00:00    
+dnscrypt-proxy.sh                                                                                                                                           100%  186    73.8KB/s   00:00    
+foreign_domains.conf                                                                                                                                        100%   34    12.1KB/s   00:00    
+iptables.sh                                                                                                                                                 100% 4793     1.5MB/s   00:00    
+iptables_disable.sh                                                                                                                                         100%  466   204.2KB/s   00:00    
+patch_dnsmasq                                                                                                                                               100% 1504   477.6KB/s   00:00    
+restart_dnsmasq                                                                                                                                             100%   84    35.3KB/s   00:00    
+shadowsocks.json                                                                                                                                            100%  194    85.8KB/s   00:00    
 localips                                                                                                                                                    100%  265   109.0KB/s   00:00    
-update_ip_whitelist                                                                                                                                         100%  488   179.2KB/s   00:00    
-chinadns_chnroute.txt                                                                                                                                       100%  121KB 923.1KB/s   00:00    
+update_ip_whitelist                                                                                                                                         100%  488   199.2KB/s   00:00    
+update_dns_whitelist                                                                                                                                        100%  463   191.2KB/s   00:00    
+chinadns_chnroute.txt                                                                                                                                       100%  121KB   3.6MB/s   00:00    
+user_ip_whitelist.txt                                                                                                                                       100%   35    14.3KB/s   00:00    
+user_domain_name_whitelist.txt                                                                                                                              100%   42    18.3KB/s   00:00    
 remote host missing bash, try to install it...
 Installing bash (4.3.42-1a) to root...
 Downloading http://pkg.entware.net/binaries/armv7/bash_4.3.42-1a_armv7soft.ipk
@@ -289,8 +205,7 @@ Configuring bash.
 ***********************************************************
 Remote deploy scripts is started !!
 ***********************************************************
-Downloading http://pkg.entware.net/binaries/armv7/Packages.gz
-Updated list of available packages in /opt/var/opkg-lists/packages
+opkg version 0.1.8
 Package libc (2.23-6) installed in root is up to date.
 Package libssp (6.3.0-6) installed in root is up to date.
 Installing libev (4.22-1) to root...
@@ -326,193 +241,90 @@ Collected errors:
  * resolve_conffiles: Existing conffile /opt/etc/shadowsocks.json is different from the conffile in the new package. The new conffile will be placed at /opt/etc/shadowsocks.json-opkg.
 Configuring libudns.
 Configuring shadowsocks-libev.
-skip install iptables
-`"local_address":"192.168.50.1",' is replaced with `"local_address":"192.168.50.1",' for /opt/etc/shadowsocks.json
-`127.0.0.1#UPSTREAM_PORT' is replaced with `8.8.8.8#53' for /opt/etc/dnsmasq.d/foreign_domains.conf
-`ARGS="-c /opt/etc/shadowsocks.json"' is replaced with `ARGS="-u -c \/opt\/etc\/shadowsocks.json"' for /opt/etc/init.d/S22shadowsocks
-`ss-local' is replaced with `ss-redir' for /opt/etc/init.d/S22shadowsocks
- Checking ss-redir...              dead. 
- Checking haveged...              dead. 
- Starting haveged...              done. 
- Starting ss-redir...              done. 
-dnsmasq: syntax check OK.
-Applying iptables rule, it may take several minute to finish ...
-```
-
-下面是 ss+chinadns+dnscrypt 安装成功输出示例
-
-```
-rsync is not installed in remote host, fallback to use scp command.
-dnscrypt-proxy.sh                                                                                                                                           100%  187    75.1KB/s   00:00    
-foreign_domains.conf                                                                                                                                        100%   34    14.3KB/s   00:00    
-iptables.sh                                                                                                                                                 100% 4713     1.6MB/s   00:00    
-iptables_disable.sh                                                                                                                                         100%  474   187.7KB/s   00:00    
-patch_dnsmasq                                                                                                                                               100%  981   395.0KB/s   00:00    
-restart_dnsmasq                                                                                                                                             100%   84    22.7KB/s   00:00    
-shadowsocks.json                                                                                                                                            100%  195    25.9KB/s   00:00    
-localips                                                                                                                                                    100%  265    67.9KB/s   00:00    
-update_ip_whitelist                                                                                                                                         100%  488   128.3KB/s   00:00    
-chinadns_chnroute.txt                                                                                                                                       100%  121KB   2.9MB/s   00:00    
-remote host missing bash, try to install it...
-Installing bash (4.3.42-1a) to root...
-Downloading http://pkg.entware.net/binaries/armv7/bash_4.3.42-1a_armv7soft.ipk
-Installing libncurses (6.0-1c) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libncurses_6.0-1c_armv7soft.ipk
-Installing libncursesw (6.0-1c) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libncursesw_6.0-1c_armv7soft.ipk
-Configuring libncursesw.
-Configuring libncurses.
-Configuring bash.
-***********************************************************
-Remote deploy scripts is started !!
-***********************************************************
-Downloading http://pkg.entware.net/binaries/armv7/Packages.gz
-Updated list of available packages in /opt/var/opkg-lists/packages
-Package libc (2.23-6) installed in root is up to date.
-Package libssp (6.3.0-6) installed in root is up to date.
-Installing libev (4.22-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libev_4.22-1_armv7soft.ipk
-Installing libmbedtls (2.4.2-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libmbedtls_2.4.2-1_armv7soft.ipk
-Installing libpcre (8.40-2) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libpcre_8.40-2_armv7soft.ipk
-Package libpthread (2.23-6) installed in root is up to date.
-Installing libsodium (1.0.12-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libsodium_1.0.12-1_armv7soft.ipk
-Installing haveged (1.9.1-5) to root...
-Downloading http://pkg.entware.net/binaries/armv7/haveged_1.9.1-5_armv7soft.ipk
-Installing libhavege (1.9.1-5) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libhavege_1.9.1-5_armv7soft.ipk
-Installing zlib (1.2.11-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/zlib_1.2.11-1_armv7soft.ipk
-Installing libopenssl (1.0.2k-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libopenssl_1.0.2k-1_armv7soft.ipk
-Configuring libev.
-Configuring libpcre.
-Configuring libmbedtls.
-Configuring libsodium.
-Configuring libhavege.
-Configuring haveged.
-Configuring zlib.
-Configuring libopenssl.
-Installing shadowsocks-libev (3.0.6-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/shadowsocks-libev_3.0.6-1_armv7soft.ipk
-Installing libudns (0.4-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/libudns_0.4-1_armv7soft.ipk
-Configuring libudns.
-Configuring shadowsocks-libev.
-Collected errors:
- * resolve_conffiles: Existing conffile /opt/etc/shadowsocks.json is different from the conffile in the new package. The new conffile will be placed at /opt/etc/shadowsocks.json-opkg.
-Installing chinadns (1.3.2-20150812-1) to root...
-Downloading http://pkg.entware.net/binaries/armv7/chinadns_1.3.2-20150812-1_armv7soft.ipk
-Collected errors:
- * resolve_conffiles: Existing conffile /opt/etc/chinadns_chnroute.txt is different from the conffile in the new package. The new conffile will be placed at /opt/etc/chinadns_chnroute.txt-opkg.
-Configuring chinadns.
 Installing dnscrypt-proxy (1.9.5-2) to root...
 Downloading http://pkg.entware.net/binaries/armv7/dnscrypt-proxy_1.9.5-2_armv7soft.ipk
-Installing dnscrypt-proxy-resolvers (1.9.5+git-20161129-f17bace-2) to root...
-Downloading http://pkg.entware.net/binaries/armv7/dnscrypt-proxy-resolvers_1.9.5+git-20161129-f17bace-2_armv7soft.ipk
 By default, dnscrypt-proxy will use the OpenDNS dnscrypt server.
 You may choose another one if you wish:
-1) adguard-dns-family-ns1 (Adguard DNS Family Protection 1)
-2) adguard-dns-family-ns2 (Adguard DNS Family Protection 2)
-3) adguard-dns-ns1 (Adguard DNS 1)
-4) adguard-dns-ns2 (Adguard DNS 2)
-5) cisco (Cisco OpenDNS)
-6) cisco-familyshield (Cisco OpenDNS with FamilyShield)
-7) cisco-ipv6 (Cisco OpenDNS over IPv6)
-8) cisco-port53 (Cisco OpenDNS backward compatibility port 53)
-9) cloudns-syd (CloudNS Sydney)
-10) cs-cfi (CS cryptofree France DNSCrypt server)
-11) cs-cfii (CS secondary cryptofree France DNSCrypt server)
-12) cs-ch (CS Switzerland DNSCrypt server)
-13) cs-de (CS Germany DNSCrypt server)
-14) cs-fr2 (CS secondary France DNSCrypt server)
-15) cs-rome (CS Italy DNSCrypt server)
-16) cs-useast (CS New York City NY US DNSCrypt server)
-17) cs-usnorth (CS Chicago IL US DNSCrypt server)
-18) cs-ussouth (CS Dallas TX US DNSCrypt server)
-19) cs-ussouth2 (CS Atlanta GA US DNSCrypt server)
-20) cs-uswest (CS Seattle WA US DNSCrypt server)
-21) cs-uswest2 (CS Las Vegas NV US DNSCrypt server)
-22) d0wn-au-ns1 (D0wn Resolver Australia 01)
-23) d0wn-bg-ns1 (D0wn Resolver Bulgaria 01)
-24) d0wn-cy-ns1 (D0wn Resolver Cyprus 01)
-25) d0wn-de-ns1 (D0wn Resolver Germany 01)
-26) d0wn-fr-ns2 (D0wn Resolver France 02)
-27) d0wn-es-ns1 (D0wn Resolver Spain 01- d0wn)
-28) d0wn-gr-ns1 (D0wn Resolver Greece 01)
-29) d0wn-hk-ns1 (D0wn Resolver Hong Kong 01)
-30) d0wn-is-ns1 (D0wn Resolver Iceland 01)
-31) d0wn-lu-ns1 (D0wn Resolver Luxembourg 01)
-32) d0wn-lu-ns1-ipv6 (D0wn Resolver Luxembourg 01 over IPv6)
-33) d0wn-lv-ns1 (D0wn Resolver Latvia 01)
-34) d0wn-lv-ns2 (D0wn Resolver Latvia 02)
-35) d0wn-lv-ns2-ipv6 (D0wn Resolver Latvia 01 over IPv6)
-36) d0wn-nl-ns3 (D0wn Resolver Netherlands 03)
-37) d0wn-nl-ns3-ipv6 (D0wn Resolver Netherlands 03 over IPv6)
-38) d0wn-random-ns1 (D0wn Resolver Moldova 01)
-39) d0wn-random-ns2 (D0wn Resolver Netherlands 02)
-40) d0wn-ro-ns1 (D0wn Resolver Romania 01)
-41) d0wn-ro-ns1-ipv6 (D0wn Resolver Romania 01 over IPv6)
-42) d0wn-ru-ns1 (D0wn Resolver Russia 01)
-43) d0wn-se-ns1 (D0wn Resolver Sweden 01)
-44) d0wn-se-ns1-ipv6 (D0wn Resolver Sweden 01 over IPv6)
-45) d0wn-sg-ns1 (D0wn Resolver Singapore 01)
-46) d0wn-sg-ns2 (D0wn Resolver Singapore 02)
-47) d0wn-sg-ns2-ipv6 (D0wn Resolver Singapore 01 over IPv6)
-48) d0wn-tz-ns1 (D0wn Resolver Tanzania 01)
-49) d0wn-ua-ns1 (D0wn Resolver Ukraine 01)
-50) d0wn-ua-ns1-ipv6 (D0wn Resolver Ukraine 01 over IPv6)
-51) d0wn-uk-ns1 (D0wn Resolver United Kingdom 01)
-52) d0wn-uk-ns1-ipv6 (D0wn Resolver United Kingdom 01 over IPv6)
-53) d0wn-us-ns1 (D0wn Resolver United States of America 01)
-54) d0wn-us-ns1-ipv6 (D0wn Resolver United States of America 01 over IPv6)
-55) d0wn-us-ns2 (D0wn Resolver United States of America 02)
-56) d0wn-us-ns2-ipv6 (D0wn Resolver United States of America 02 over IPv6)
-57) dnscrypt.eu-dk (DNSCrypt.eu Denmark)
-58) dnscrypt.eu-dk-ipv6 (DNSCrypt.eu Denmark over IPv6)
-59) dnscrypt.eu-nl (DNSCrypt.eu Holland)
-60) dnscrypt.org-fr (DNSCrypt.org France)
-61) dyne.org (Dyne.org Server)
-62) fvz-anyone (Primary OpenNIC Anycast DNS Resolver)
-63) fvz-anyone-ipv6 (Primary OpenNIC Anycast DNS IPv6 Resolver)
-64) fvz-anytwo (Secondary OpenNIC Anycast DNS Resolver)
-65) fvz-anytwo-ipv6 (Secondary OpenNIC Anycast DNS IPv6 Resolver)
-66) ipredator (Ipredator.se Server)
-67) ns0.dnscrypt.is ("ns0.dnscrypt.is in Reykjavík)
-68) okturtles (okTurtles)
-69) opennic-tumabox (TumaBox)
-70) ovpnse (OVPN.se Integritet AB)
-71) soltysiak (Soltysiak)
-72) soltysiak-ipv6 (Soltysiak over IPv6)
-73) ventricle.us (Anatomical DNS)
-74) yandex (Yandex)
-Configuring dnscrypt-proxy-resolvers.
 Configuring dnscrypt-proxy.
 skip install iptables
 `"local_address":"192.168.50.1",' is replaced with `"local_address":"192.168.50.1",' for /opt/etc/shadowsocks.json
-`UPSTREAM_PORT' is replaced with `5356' for /opt/etc/dnsmasq.d/foreign_domains.conf
-`5353' is replaced with `5356 -b 127.0.0.1 -s 114.114.114.114,127.0.0.1:65053' for /opt/etc/init.d/S56chinadns
+`UPSTREAM_PORT' is replaced with `65053' for /opt/etc/dnsmasq.d/foreign_domains.conf
 `ss-local' is replaced with `ss-redir' for /opt/etc/init.d/S22shadowsocks
- Checking chinadns...              dead. 
- Checking ss-redir...              dead. 
- Checking dnscrypt-proxy...              dead. 
+cat: can't open '/opt/share/dnscrypt-proxy/dnscrypt-resolvers.csv': No such file or directory
+cat: can't open '/opt/share/dnscrypt-proxy/dnscrypt-resolvers.csv': No such file or directory
+--2017-09-11 14:36:12--  https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf
+Resolving raw.githubusercontent.com... 151.101.72.133
+Connecting to raw.githubusercontent.com|151.101.72.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 1392384 (1.3M) [text/plain]
+Saving to: '/opt/etc/dnsmasq.d/accelerated-domains.china.conf.bak'
+
+     0K .......... .......... .......... .......... ..........  3%  152K 9s
+    50K .......... .......... .......... .......... ..........  7%  145K 8s
+   100K .......... .......... .......... .......... .......... 11%  107K 9s
+   150K .......... .......... .......... .......... .......... 14% 66.9K 11s
+   200K .......... .......... .......... .......... .......... 18% 83.9K 11s
+   250K .......... .......... .......... .......... .......... 22% 62.4K 12s
+   300K .......... .......... .......... .......... .......... 25% 74.7K 11s
+   350K .......... .......... .......... .......... .......... 29% 46.4K 12s
+   400K .......... .......... .......... .......... .......... 33% 34.8K 13s
+   450K .......... .......... .......... .......... .......... 36% 50.1K 13s
+   500K .......... .......... .......... .......... .......... 40% 83.3K 12s
+   550K .......... .......... .......... .......... .......... 44% 45.4K 12s
+   600K .......... .......... .......... .......... .......... 47% 39.2K 11s
+   650K .......... .......... .......... .......... .......... 51% 51.8K 11s
+   700K .......... .......... .......... .......... .......... 55% 27.6K 11s
+   750K .......... .......... .......... .......... .......... 58% 23.0K 11s
+   800K .......... .......... .......... .......... .......... 62% 26.7K 10s
+   850K .......... .......... .......... .......... .......... 66% 34.2K 10s
+   900K .......... .......... .......... .......... .......... 69% 74.2K 8s
+   950K .......... .......... .......... .......... .......... 73% 68.8K 7s
+  1000K .......... .......... .......... .......... .......... 77% 76.5K 6s
+  1050K .......... .......... .......... .......... .......... 80% 67.5K 5s
+  1100K .......... .......... .......... .......... .......... 84% 61.5K 4s
+  1150K .......... .......... .......... .......... .......... 88% 33.1K 3s
+  1200K .......... .......... .......... .......... .......... 91% 30.5K 2s
+  1250K .......... .......... .......... .......... .......... 95% 58.9K 1s
+  1300K .......... .......... .......... .......... .......... 99% 47.3K 0s
+  1350K .........                                             100%  287K=27s
+
+2017-09-11 14:36:40 (49.6 KB/s) - '/opt/etc/dnsmasq.d/accelerated-domains.china.conf.bak' saved [1392384/1392384]
+
+dnsmasq: syntax check OK.
+server=/#/127.0.0.1#65053
+ Shutting down dnscrypt-proxy...              done. 
+ Starting dnscrypt-proxy...              done. 
+dnsmasq: syntax check OK.
+ Checking ss-redir...              alive. 
+ Shutting down ss-redir...              done. 
+ Checking dnscrypt-proxy...              alive. 
+ Shutting down dnscrypt-proxy...              done. 
  Checking haveged...              alive. 
  Shutting down haveged...              done. 
  Starting haveged...              done. 
  Starting dnscrypt-proxy...              done. 
  Starting ss-redir...              done. 
- Starting chinadns...              done. 
 dnsmasq: syntax check OK.
- Shutting down chinadns...              done. 
- Starting chinadns...              done. 
+server=/#/127.0.0.1#65053
  Shutting down dnscrypt-proxy...              done. 
  Starting dnscrypt-proxy...              done. 
 Applying iptables rule, it may take several minute to finish ...
-ipset v6.32: Element cannot be added to the set: it's already added
-iptables: Chain already exists.
-ss-redir not enable udp redir!
+ss-redir not enable udp redir, skip UDP rule.
+貌似部署成功了!
+
+如果无法翻墙, 按照下列步骤查错:
+1. 断掉已连接的 WiFi, 并重新连接, 看看是否可以翻墙.
+2. 保持 U 盘, 重启路由器, 并等待片刻, 看看是否可以翻墙.
+3. 检查 /opt/etc 下配置文件, 并运行 /jffs/scripts/services-stop; /jffs/scripts/services-start 重启所有服务
+
+如果需要重新部署.
+1. 进入管理界面, 选择格式化 jffs, 并重启
+2. 使用 entware-setup.sh 重新初始化包管理系统
+3. 使用本脚本再次部署
+
+如果无法连接路由器.
+1. 拔下 U 盘, 重启, 尝试重新连接路由器
+2. 进入管理界面, 选择格式化 jffs, 并重启
 ```
 
 
