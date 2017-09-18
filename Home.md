@@ -380,9 +380,7 @@ dnscrypt-proxy 配置文件示例:
  ╰─ $ cat route/opt/etc/dnscrypt-proxy.sh 
 resolver_address_with_port='服务器地址:端口'
 provider_name='2.dnscrypt-cert.domain.com'  # 这个写死
-
-# 下面的签名替换为你自己的.
-provider_key='3750:AED7:CEAB:DA91:137A:AFCD:3330:AEAA:2FEB:22AB:07FB:KVCE:3E72:31A3:5F1E:FE78'
+provider_key='3750:AED7:CEAB:DA91:137A:AFCD:3330:AEAA:2FEB:22AB:07FB:KVCE:3E72:31A3:5F1E:FE78' # 替换为你自己的.
 ```
 
 
