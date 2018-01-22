@@ -381,6 +381,7 @@ dnscrypt-proxy 配置文件示例:
 resolver_address_with_port='服务器地址:端口'
 provider_name='2.dnscrypt-cert.domain.com'  # domain 随便改，其他部分写死
 provider_key='3750:AED7:CEAB:DA91:137A:AFCD:3330:AEAA:2FEB:22AB:07FB:KVCE:3E72:31A3:5F1E:FE78' # 替换为你自己的.
+# tcp_only=true # 某些地区网络 udp 协议常常抽风，建议打开这个设置。(移除开始的那个 #)
 ```
 
 
