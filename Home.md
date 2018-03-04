@@ -1,6 +1,6 @@
 # 使用华硕 merlin 架设透明代理
 
-__Updated on 2017/09/08__
+__Last updated on 2018/03/04__
 
 ## 目的
 使用目前流行的 IP白名单 方式，通过维护一份国内 IP 的列表, 实现自动翻墙的透明代理, 为合理的科学上网提供便利.
@@ -40,14 +40,14 @@ __注意!! 以上操作需谨慎, 设备一定搞对, 因为这是格式化操�
 4. ``SSH Authentication key``, 将你的 ``ssh公钥`` 粘帖到这里, 不懂啥是公钥, 请自行百度.
 5. 最后, 点击 ``应用本页面设置``，等待提示完成后, __务必重新启动路由器__, 确保再次进来时, ``Format JFFS partition at next boot`` 选项已经恢复成 `否`.
 6. 测试 ssh 登录是否成功, 假设 192.168.1.1 是你的路由器 IP:
-        ```sh
-        $ ssh admin@192.168.1.1
-        ```
-        如果出现了如下提示符, 进入下一步.
-        
-        ASUSWRT-Merlin RT-AC87U 380.65-0 Fri Feb  3 05:19:42 UTC 2017
-        admin@RT-AC87U-4A68:/tmp/home/root# 
-        admin@RT-AC87U-4A68:/tmp/home/root#
+```sh
+$ ssh admin@192.168.1.1
+```
+如果出现了如下提示符, 进入下一步.
+
+ASUSWRT-Merlin RT-AC87U 380.65-0 Fri Feb  3 05:19:42 UTC 2017
+admin@RT-AC87U-4A68:/tmp/home/root# 
+admin@RT-AC87U-4A68:/tmp/home/root#
 7. 键入命令 `entware-setup.sh`, 来初始化包管理系统 opkg.
 ```sh
 admin@RT-AC66U-20F0:/tmp/home/root# entware-setup.sh
@@ -57,16 +57,16 @@ admin@RT-AC66U-20F0:/tmp/home/root# entware-setup.sh
 
 ```sh
 admin@RT-AC66U-20F0:/tmp/mnt/sda/asusware/etc# entware-setup.sh
- Info:  This script will guide you through the Entware installation.
- Info:  Script modifies "entware" folder only on the chosen drive,
- Info:  no other data will be changed. Existing installation will be
- Info:  replaced with this one. Also some start scripts will be installed,
- Info:  the old ones will be saved on Entware partition with name
- Info:  like /tmp/mnt/sda1/jffs_scripts_backup.tgz
+Info:  This script will guide you through the Entware installation.
+Info:  Script modifies "entware" folder only on the chosen drive,
+Info:  no other data will be changed. Existing installation will be
+Info:  replaced with this one. Also some start scripts will be installed,
+Info:  the old ones will be saved on Entware partition with name
+Info:  like /tmp/mnt/sda1/jffs_scripts_backup.tgz
 
- Info:  Looking for available partitions...
+Info:  Looking for available partitions...
 [1] --> /tmp/mnt/sda
- =>  Please enter partition number or 0 to exit
+=>  Please enter partition number or 0 to exit
 [0-1]: 
 ```
 
@@ -89,25 +89,25 @@ $: unzip transparent-proxy.zip
 
 Archive:  transparent-proxy.zip
 ee43fd6ad2aa2e890b7f792c309fa5e270442676
-   creating: asuswrt-merlin-transparent-proxy-master/
-  inflating: asuswrt-merlin-transparent-proxy-master/.gitignore  
-  inflating: asuswrt-merlin-transparent-proxy-master/LICENSE  
-  inflating: asuswrt-merlin-transparent-proxy-master/README.md  
-   creating: asuswrt-merlin-transparent-proxy-master/functions/
-  inflating: asuswrt-merlin-transparent-proxy-master/functions/deploy_start.sh  
-  inflating: asuswrt-merlin-transparent-proxy-master/generate_dns  
-   creating: asuswrt-merlin-transparent-proxy-master/route/
-   creating: asuswrt-merlin-transparent-proxy-master/route/opt/
-   creating: asuswrt-merlin-transparent-proxy-master/route/opt/etc/
-   creating: asuswrt-merlin-transparent-proxy-master/route/opt/etc/dnsmasq.d/
- extracting: asuswrt-merlin-transparent-proxy-master/route/opt/etc/dnsmasq.d/foreign_domains.conf  
-   creating: asuswrt-merlin-transparent-proxy-master/route/opt/etc/init.d/
-  inflating: asuswrt-merlin-transparent-proxy-master/route/opt/etc/init.d/S22ss-tunnel  
-  inflating: asuswrt-merlin-transparent-proxy-master/route/opt/etc/iptables.sh  
-  inflating: asuswrt-merlin-transparent-proxy-master/route/opt/etc/patch_dnsmasq  
-  inflating: asuswrt-merlin-transparent-proxy-master/route/opt/etc/restart_dnsmasq  
-  inflating: asuswrt-merlin-transparent-proxy-master/ss+dnsmasq  
-  inflating: asuswrt-merlin-transparent-proxy-master/ss+dnsmasq+chinadns  
+creating: asuswrt-merlin-transparent-proxy-master/
+inflating: asuswrt-merlin-transparent-proxy-master/.gitignore  
+inflating: asuswrt-merlin-transparent-proxy-master/LICENSE  
+inflating: asuswrt-merlin-transparent-proxy-master/README.md  
+creating: asuswrt-merlin-transparent-proxy-master/functions/
+inflating: asuswrt-merlin-transparent-proxy-master/functions/deploy_start.sh  
+inflating: asuswrt-merlin-transparent-proxy-master/generate_dns  
+creating: asuswrt-merlin-transparent-proxy-master/route/
+creating: asuswrt-merlin-transparent-proxy-master/router/opt/
+creating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/
+creating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/dnsmasq.d/
+extracting: asuswrt-merlin-transparent-proxy-master/router/opt/etc/dnsmasq.d/foreign_domains.conf  
+creating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/init.d/
+inflating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/init.d/S22ss-tunnel  
+inflating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/iptables.sh  
+inflating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/patch_router  
+inflating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/restart_dnsmasq  
+inflating: asuswrt-merlin-transparent-proxy-master/ss+dnsmasq  
+inflating: asuswrt-merlin-transparent-proxy-master/ss+dnsmasq+chinadns  
 
 ```
 
@@ -119,10 +119,10 @@ ee43fd6ad2aa2e890b7f792c309fa5e270442676
 $ cd ~/asuswrt-merlin-transparent-proxy-master
 ```
 
-创建 shadowsocks 配置文件 route/opt/etc/shadowsocks.json 脚本.
+创建 shadowsocks 配置文件 router/opt/etc/shadowsocks.json 脚本.
 
 ```sh
-$ touch route/opt/etc/shadowsocks.json
+$ touch router/opt/etc/shadowsocks.json
 ```
 
 使用编辑器打开 shadowsocks.json, 内容示例如下.
@@ -130,13 +130,13 @@ $ touch route/opt/etc/shadowsocks.json
 ```json
 // 这只是一个例子, 如果你要复制修改, 麻烦先手动删除所有 // 开头的注释!
 {
-  "server":"123.123.123.123",     // 这是你国外服务器地址(服务器上应该运行一个 shadowsocks server)
-  "server_port": 12345,           // ss-server 监听的端口
-  "local_address":"192.168.1.1",  // 确保这个地址设为你的路由器 ip 地址
-  "local_port": 1080,             // 无需更改
-  "password": "yours_password",   // ss-server 上设定的密码.
-  "timeout":600,                  // 不用改
-  "method":"aes-256-cfb"          // ss-server 上设定的加密方式
+"server":"123.123.123.123",     // 这是你国外服务器地址(服务器上应该运行一个 shadowsocks server)
+"server_port": 12345,           // ss-server 监听的端口
+"local_address":"192.168.1.1",  // 确保这个地址设为你的路由器 ip 地址
+"local_port": 1080,             // 无需更改
+"password": "yours_password",   // ss-server 上设定的密码.
+"timeout":600,                  // 不用改
+"method":"aes-256-cfb"          // ss-server 上设定的加密方式
 }
 ```
 
@@ -145,12 +145,12 @@ $ touch route/opt/etc/shadowsocks.json
 此时有三个选择:
 
 - ss+chinadns, 较好的兼容国内网站, 省流量, 但是某些运营商线路, 访问某些国外网站可能会比较慢,
-  这是因为大部分没有被墙的网站走的是直连, 首选, 老的 MIPS 架构路由器也可用.
+这是因为大部分没有被墙的网站走的是直连, 首选, 老的 MIPS 架构路由器也可用.
 - ss+chinadns+dnscrypt 这应该是目前最安全, 高效的方式, 因为加密传输嘛. 
-  但是这个也是最麻烦的, 因为你必须在远程服务器上架设 dnscrypt server, 详见 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
+但是这个也是最麻烦的, 因为你必须在远程服务器上架设 dnscrypt server, 详见 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
 - ss+dnsmasq+dnscrypt 我目前用的这种方式, dnscrypt 使用 --tcp-only 模式, 个人感觉, 
-  对于像我这样, 需要频繁打开不同的国外网址的需求较多, 现在虽然换成 tcp 解析较慢, 但反而打开网页速度快了不少, 
-  因为以前常常卡在 DNS 解析那块儿, DNS 投毒, 大家都懂的.
+对于像我这样, 需要频繁打开不同的国外网址的需求较多, 现在虽然换成 tcp 解析较慢, 但反而打开网页速度快了不少, 
+因为以前常常卡在 DNS 解析那块儿, DNS 投毒, 大家都懂的.
 - ss+udprelay (仅 ARM 架构支持), 只需要 ss-redir 一个命令自己全部搞定, 如果你有很好的国外线路, 可以尝试这个. 
 
 此时，在你的电脑上应该已经可以自动 ssh 登陆到你的路由器,
@@ -183,7 +183,7 @@ dnscrypt-proxy.sh                                                               
 foreign_domains.conf                                                                                                                                        100%   34    12.1KB/s   00:00    
 iptables.sh                                                                                                                                                 100% 4793     1.5MB/s   00:00    
 iptables_disable.sh                                                                                                                                         100%  466   204.2KB/s   00:00    
-patch_dnsmasq                                                                                                                                               100% 1504   477.6KB/s   00:00    
+patch_router                                                                                                                                               100% 1504   477.6KB/s   00:00    
 restart_dnsmasq                                                                                                                                             100%   84    35.3KB/s   00:00    
 shadowsocks.json                                                                                                                                            100%  194    85.8KB/s   00:00    
 localips                                                                                                                                                    100%  265   109.0KB/s   00:00    
@@ -238,7 +238,7 @@ Downloading http://pkg.entware.net/binaries/armv7/shadowsocks-libev_3.0.6-1_armv
 Installing libudns (0.4-1) to root...
 Downloading http://pkg.entware.net/binaries/armv7/libudns_0.4-1_armv7soft.ipk
 Collected errors:
- * resolve_conffiles: Existing conffile /opt/etc/shadowsocks.json is different from the conffile in the new package. The new conffile will be placed at /opt/etc/shadowsocks.json-opkg.
+* resolve_conffiles: Existing conffile /opt/etc/shadowsocks.json is different from the conffile in the new package. The new conffile will be placed at /opt/etc/shadowsocks.json-opkg.
 Configuring libudns.
 Configuring shadowsocks-libev.
 Installing dnscrypt-proxy (1.9.5-2) to root...
@@ -259,55 +259,55 @@ HTTP request sent, awaiting response... 200 OK
 Length: 1392384 (1.3M) [text/plain]
 Saving to: '/opt/etc/dnsmasq.d/accelerated-domains.china.conf.bak'
 
-     0K .......... .......... .......... .......... ..........  3%  152K 9s
-    50K .......... .......... .......... .......... ..........  7%  145K 8s
-   100K .......... .......... .......... .......... .......... 11%  107K 9s
-   150K .......... .......... .......... .......... .......... 14% 66.9K 11s
-   200K .......... .......... .......... .......... .......... 18% 83.9K 11s
-   250K .......... .......... .......... .......... .......... 22% 62.4K 12s
-   300K .......... .......... .......... .......... .......... 25% 74.7K 11s
-   350K .......... .......... .......... .......... .......... 29% 46.4K 12s
-   400K .......... .......... .......... .......... .......... 33% 34.8K 13s
-   450K .......... .......... .......... .......... .......... 36% 50.1K 13s
-   500K .......... .......... .......... .......... .......... 40% 83.3K 12s
-   550K .......... .......... .......... .......... .......... 44% 45.4K 12s
-   600K .......... .......... .......... .......... .......... 47% 39.2K 11s
-   650K .......... .......... .......... .......... .......... 51% 51.8K 11s
-   700K .......... .......... .......... .......... .......... 55% 27.6K 11s
-   750K .......... .......... .......... .......... .......... 58% 23.0K 11s
-   800K .......... .......... .......... .......... .......... 62% 26.7K 10s
-   850K .......... .......... .......... .......... .......... 66% 34.2K 10s
-   900K .......... .......... .......... .......... .......... 69% 74.2K 8s
-   950K .......... .......... .......... .......... .......... 73% 68.8K 7s
-  1000K .......... .......... .......... .......... .......... 77% 76.5K 6s
-  1050K .......... .......... .......... .......... .......... 80% 67.5K 5s
-  1100K .......... .......... .......... .......... .......... 84% 61.5K 4s
-  1150K .......... .......... .......... .......... .......... 88% 33.1K 3s
-  1200K .......... .......... .......... .......... .......... 91% 30.5K 2s
-  1250K .......... .......... .......... .......... .......... 95% 58.9K 1s
-  1300K .......... .......... .......... .......... .......... 99% 47.3K 0s
-  1350K .........                                             100%  287K=27s
+0K .......... .......... .......... .......... ..........  3%  152K 9s
+50K .......... .......... .......... .......... ..........  7%  145K 8s
+100K .......... .......... .......... .......... .......... 11%  107K 9s
+150K .......... .......... .......... .......... .......... 14% 66.9K 11s
+200K .......... .......... .......... .......... .......... 18% 83.9K 11s
+250K .......... .......... .......... .......... .......... 22% 62.4K 12s
+300K .......... .......... .......... .......... .......... 25% 74.7K 11s
+350K .......... .......... .......... .......... .......... 29% 46.4K 12s
+400K .......... .......... .......... .......... .......... 33% 34.8K 13s
+450K .......... .......... .......... .......... .......... 36% 50.1K 13s
+500K .......... .......... .......... .......... .......... 40% 83.3K 12s
+550K .......... .......... .......... .......... .......... 44% 45.4K 12s
+600K .......... .......... .......... .......... .......... 47% 39.2K 11s
+650K .......... .......... .......... .......... .......... 51% 51.8K 11s
+700K .......... .......... .......... .......... .......... 55% 27.6K 11s
+750K .......... .......... .......... .......... .......... 58% 23.0K 11s
+800K .......... .......... .......... .......... .......... 62% 26.7K 10s
+850K .......... .......... .......... .......... .......... 66% 34.2K 10s
+900K .......... .......... .......... .......... .......... 69% 74.2K 8s
+950K .......... .......... .......... .......... .......... 73% 68.8K 7s
+1000K .......... .......... .......... .......... .......... 77% 76.5K 6s
+1050K .......... .......... .......... .......... .......... 80% 67.5K 5s
+1100K .......... .......... .......... .......... .......... 84% 61.5K 4s
+1150K .......... .......... .......... .......... .......... 88% 33.1K 3s
+1200K .......... .......... .......... .......... .......... 91% 30.5K 2s
+1250K .......... .......... .......... .......... .......... 95% 58.9K 1s
+1300K .......... .......... .......... .......... .......... 99% 47.3K 0s
+1350K .........                                             100%  287K=27s
 
 2017-09-11 14:36:40 (49.6 KB/s) - '/opt/etc/dnsmasq.d/accelerated-domains.china.conf.bak' saved [1392384/1392384]
 
 dnsmasq: syntax check OK.
 server=/#/127.0.0.1#65053
- Shutting down dnscrypt-proxy...              done. 
- Starting dnscrypt-proxy...              done. 
+Shutting down dnscrypt-proxy...              done. 
+Starting dnscrypt-proxy...              done. 
 dnsmasq: syntax check OK.
- Checking ss-redir...              alive. 
- Shutting down ss-redir...              done. 
- Checking dnscrypt-proxy...              alive. 
- Shutting down dnscrypt-proxy...              done. 
- Checking haveged...              alive. 
- Shutting down haveged...              done. 
- Starting haveged...              done. 
- Starting dnscrypt-proxy...              done. 
- Starting ss-redir...              done. 
+Checking ss-redir...              alive. 
+Shutting down ss-redir...              done. 
+Checking dnscrypt-proxy...              alive. 
+Shutting down dnscrypt-proxy...              done. 
+Checking haveged...              alive. 
+Shutting down haveged...              done. 
+Starting haveged...              done. 
+Starting dnscrypt-proxy...              done. 
+Starting ss-redir...              done. 
 dnsmasq: syntax check OK.
 server=/#/127.0.0.1#65053
- Shutting down dnscrypt-proxy...              done. 
- Starting dnscrypt-proxy...              done. 
+Shutting down dnscrypt-proxy...              done. 
+Starting dnscrypt-proxy...              done. 
 Applying iptables rule, it may take several minute to finish ...
 ss-redir not enable udp redir, skip UDP rule.
 貌似部署成功了!
@@ -357,19 +357,19 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 
 ## 添加用户自定义白名单以及路由器端 dnscrypt-proxy 配置文件
 
-白名单文件可以在路由器内 /opt/etc 下创建, 也可以在部署前, 项目 route/opt/etc/ 下创建.
+白名单文件可以在路由器内 /opt/etc 下创建, 也可以在部署前, 项目 router/opt/etc/ 下创建.
 
 ip 白名单示例:
 
 ```
-╰─ $ cat route/opt/etc/user_ip_whitelist.txt 
+╰─ $ cat router/opt/etc/user_ip_whitelist.txt 
 81.4.123.217 # entware 的地址
 151.101.72.133 # raw.githubusercontent.com
 ```
 
 域名白名单示例:
 ```
- ╰─ $ cat route/opt/etc/user_domain_name_whitelist.txt 
+╰─ $ cat router/opt/etc/user_domain_name_whitelist.txt 
 pkg.entware.net
 raw.githubusercontent.com
 ```
@@ -377,7 +377,7 @@ raw.githubusercontent.com
 dnscrypt-proxy 配置文件示例:
 
 ```
- ╰─ $ cat route/opt/etc/dnscrypt-proxy.sh 
+╰─ $ cat router/opt/etc/dnscrypt-proxy.sh 
 resolver_address_with_port='服务器地址:端口'
 provider_name='2.dnscrypt-cert.domain.com'  # domain 随便改，其他部分写死
 provider_key='3750:AED7:CEAB:DA91:137A:AFCD:3330:AEAA:2FEB:22AB:07FB:KVCE:3E72:31A3:5F1E:FE78' # 替换为你自己的.
