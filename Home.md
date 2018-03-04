@@ -13,7 +13,7 @@ __Last updated on 2018/03/04__
 Merlin 或 OpenWRT 系统, 思路是一样的。
 
 ## 需求
-- 使用 ss+udprelay 部署, 要求梅林固件版本不低于: 380.68+, (需要 tproxy 支持)
+- 使用 ss+udprelay 部署, 要求梅林固件版本不低于: 380.68+, (需要 tproxy 支持), 其他部署方式不需要。
 - opkg 路由器包管理系统, [Entware-ng](https://github.com/Entware-ng/Entware-ng)
 - ss-redir
 - 一台能够使用 ssh 登陆梅林的 Linux 宿主机(母鸡), Window 下请首先安装虚拟机.
