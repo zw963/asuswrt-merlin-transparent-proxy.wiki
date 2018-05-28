@@ -144,17 +144,16 @@ $ touch router/opt/etc/shadowsocks.json
 
 ### 运行一键部署脚本自动部署.
 
-此时有三个选择:
+此时有以下几个选择:
 
-- ss+chinadns, 较好的兼容国内网站, 省流量, 但是某些运营商线路, 访问某些国外网站可能会比较慢,
-这是因为大部分没有被墙的网站走的是直连, 首选, 老的 MIPS 架构路由器也可用.
-- ss+chinadns+dnscrypt 这应该是目前最安全的方式, 因为加密传输嘛. 
-但是这个也是最麻烦的, 因为你必须在远程服务器上架设 dnscrypt server, 详见 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
-- ss+dnsmasq+dnscrypt  也是加密 DNS 传输, 因为 DNS 投毒, 大家都懂的.但是使用的是我自己的白名单规则, 
-  我个人一些老的路由器(AC66U) 上, 都在用这个, 一直工作的很好, 当然, 前提是你的 VPS 需要架设 dnscrypt server.
-- ss+udprelay (仅 ARM 架构支持), 只需要 ss-redir 一个命令自己全部搞定, AC68U+ 的路由器不妨用这个.
-
-因为作者主要用 ss+dnsmasq+dnscrypt 和 ss+udprelay, 因此不保证其他部署方式一直可用.
+- ss+udprelay (仅 ARM 架构支持), 只需要 ss-redir 一个命令自己全部搞定, AC68U 以上版本的路由器不妨用这个, 首选
+- ss+dnsmasq+dnscrypt DNS 加密传输, 防止 DNS 投毒, 我个人一些老的路由器(AC66U) 上, 一直都在用这个, 工作的很好, 当然, 前提是你必须在远程 VPS 上架设 dnscrypt server, 详见 [dnscrypt-wrappe](https://github.com/cofyc/dnscrypt-wrapper)
+你也可以使用一些免费的 dnscrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
+- ss+chinadns (此方案不再维护), 较好的兼容国内网站, 省流量, 但是某些运营商线路, 访问某些国外网站可能会比较慢,
+                这是因为大部分没有被墙的网站走的是直连, 老的 MIPS 架构路由器也可用. 
+- ss+chinadns+dnscrypt(此方案不再维护) chinadns + dnscrpt-wrapper.
+               
+因为作者主要用 ss+dnsmasq+dnscrypt 和 ss+udprelay, 其他方案不保证一直可用.
 
 此时，在你的电脑上应该已经可以自动 ssh 登陆到你的路由器,
 假设路由器 ip 地址是 192.168.50.1 (或域名 router.asus.com), 则在你的 `宿主电脑上` 执行以下命令.
@@ -330,6 +329,20 @@ ss-redir not enable udp redir, skip UDP rule.
 2. 进入管理界面, 选择格式化 jffs, 并重启
 ```
 
+### 升级
+
+github 下载最新代码, 以上方式再次运行以上命令即可.
+
+### 临时关闭代理
+
+```sh
+$: ssh admin@router.asus.com /opt/etc/toggle_proxy.sh disable
+```
+打开:
+
+```sh
+$: ssh admin@router.asus.com /opt/etc/toggle_proxy.sh
+```
 
 ## 手动部署
 
@@ -362,7 +375,7 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 
 白名单文件可以在路由器内 /opt/etc 下创建, 也可以在部署前, 项目 router/opt/etc/ 下创建.
 
-ip 白名单示例:
+### ip 白名单示例:
 
 ```
 ╰─ $ cat router/opt/etc/user_ip_whitelist.txt 
@@ -370,14 +383,14 @@ ip 白名单示例:
 151.101.72.133 # raw.githubusercontent.com
 ```
 
-域名白名单示例:
+### 域名白名单示例:
 ```
 ╰─ $ cat router/opt/etc/user_domain_name_whitelist.txt 
 pkg.entware.net
 raw.githubusercontent.com
 ```
 
-dnscrypt-proxy 配置文件示例:
+### dnscrypt-proxy 配置文件示例:
 
 ```
 ╰─ $ cat router/opt/etc/dnscrypt-proxy.sh 
