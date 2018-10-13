@@ -390,15 +390,11 @@ pkg.entware.net
 raw.githubusercontent.com
 ```
 
-### 域名黑名单示例: (你认为应该 blocked 的域名放入这里, 例如, 你不想你家小孩访问百度)
+### 网址过滤示例: (你认为应该被 blocked 的域名放入这里)
 ```
-╰─ $ cat router/opt/etc/user_domain_name_blacklist.txt 
+╰─ $ cat router/opt/etc/user_domain_name_blocklist.txt 
 www.baidu.com
 ```
-╰─ $ cat router/opt/etc/user_domain_name_whitelist.txt 
-pkg.entware.net
-raw.githubusercontent.com
-
 
 ### dnscrypt-proxy 配置文件示例:
 
