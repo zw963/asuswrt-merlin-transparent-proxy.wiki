@@ -375,7 +375,7 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 
 白名单文件可以在路由器内 /opt/etc 下创建, 也可以在部署前, 项目 router/opt/etc/ 下创建.
 
-### ip 白名单示例:
+### ip 白名单示例: (你认为应该直连的 IP 放入这个文件)
 
 ```
 ╰─ $ cat router/opt/etc/user_ip_whitelist.txt 
@@ -383,12 +383,22 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 151.101.72.133 # raw.githubusercontent.com
 ```
 
-### 域名白名单示例:
+### 域名白名单示例: (你认为应该直连的域名放入这个文件)
 ```
 ╰─ $ cat router/opt/etc/user_domain_name_whitelist.txt 
 pkg.entware.net
 raw.githubusercontent.com
 ```
+
+### 域名黑名单示例: (你认为应该 blocked 的域名放入这里, 例如, 你不想你家小孩访问百度)
+```
+╰─ $ cat router/opt/etc/user_domain_name_blacklist.txt 
+www.baidu.com
+```
+╰─ $ cat router/opt/etc/user_domain_name_whitelist.txt 
+pkg.entware.net
+raw.githubusercontent.com
+
 
 ### dnscrypt-proxy 配置文件示例:
 
