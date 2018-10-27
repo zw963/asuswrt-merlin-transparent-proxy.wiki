@@ -145,11 +145,11 @@ $ touch router/opt/etc/shadowsocks.json
 
 此时有以下几个选择：
 
-- ss+dnsmasq+udprelay (RC-AC68U 以上支持)，只需要 ss-redir 一个命令自己全部搞定，但据网友反馈，可能存在 DNS 污染，不够稳定。
-- ss+dnsmasq+dnscrypt DNS 请求全部加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U）也工作的很好, 首选方案.
-  前提是你必须在远程 VPS 上架设 dnscrypt server, 详见 [dnscrypt-wrappe](https://github.com/cofyc/dnscrypt-wrapper)
+- [ss+dnsmasq+udprelay](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Budprelay) (RC-AC68U 以上支持)，只需要 ss-redir 一个命令自己全部搞定，但据网友反馈，可能存在 DNS 污染，不够稳定。
+- [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt) DNS 请求全部加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U）也工作的很好, 首选方案.
+  前提是你必须在远程 VPS 上架设 dnscrypt server, 详见 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
   你也可以使用一些免费的 dnscrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
-- ss+chinadns 和 ss+chinadns+dnscrypt 方案基本不再维护, 此方案比较省流量，但据网友反应，也存在 DNS 污染，
+- [ss+chinadns](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bchinadns) 和 [ss+chinadns+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bchinadns%2Bdnscrypt) 方案基本不再维护, 此方案比较省流量，但据网友反应，也存在 DNS 污染，
 - 及访问国外某些未被墙的网站速度比较慢的问题。
                
 作者主要用 ss+dnsmasq+dnscrypt，其他方案不保证一直可用.
