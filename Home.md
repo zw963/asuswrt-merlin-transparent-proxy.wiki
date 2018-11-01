@@ -1,6 +1,6 @@
 # 使用华硕 merlin 架设透明代理
 
-__Last updated on 2018/10/27__
+__Last updated on 2018/11/01__
 
 ## 目的
 使用 `白名单` 方式，通过维护一份国内 IP/Domain 列表，实现自动翻墙的透明代理，为合理的科学上网提供便利。
@@ -376,6 +376,29 @@ provider_key='3750:AED7:CEAB:DA91:137A:AFCD:3330:AEAA:2FEB:22AB:07FB:KVCE:3E72:3
 直接编辑路由器 /opt/etc/shadowsocks.json
 
 最后路由器中运行 /opt/etc/patch_router 让更改生效.
+
+或者使用提供的切换脚本方便在多个账号之间切换.
+
+```sh
+admin@RT-AC5300-5E70:/tmp/mnt/sda1/entware/etc# ls -l shadowsocks*
+lrwxrwxrwx    1 admin    root            17 Nov  1 14:57 shadowsocks.json -> shadowsocks.config2
+-rw-r--r--    1 admin    root           191 Oct 30 18:08 shadowsocks.config1
+-rw-r--r--    1 admin    root           192 Oct 30 18:10 shadowsocks.config2
+-rw-r--r--    1 admin    root           194 Oct 30 17:55 shadowsocks.config3
+admin@RT-AC5300-5E70:/tmp/mnt/sda1/entware/etc# ./switch_proxy.sh
+select one number:
+1:shadowsocks.config1
+2:shadowsocks.config2
+3:shadowsocks.config3
+1
+Using config shadowsocks.config1
+ Shutting down ss-redir...              done.
+ Starting ss-redir...              done.
+dnsmasq: syntax check OK.
+ Shutting down dnscrypt-proxy...              done.
+ Starting dnscrypt-proxy...              done.
+iptables: Chain already exists.
+```
 
 ## 感谢
 
