@@ -337,9 +337,6 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 
 ## 用户自定义功能
 
-用户自定义的白名单文件可以在路由器内 /opt/etc 下创建, 也可以在部署前, 项目 router/opt/etc/ 下手动创建.
-以下任意改动如需生效，宿主机运行： `$: ssh admin@router.asus.com /opt/etc/patch_router` 即可。
-
 ### 添加 IP 白名单:
 
 ```
@@ -399,6 +396,15 @@ dnsmasq: syntax check OK.
  Starting dnscrypt-proxy...              done.
 iptables: Chain already exists.
 ```
+
+### 让用户脚本生效
+
+1. 直接在路由器内 /opt/etc 下更改(或创建), 改完后手动运行 `/opt/etc/patch_router` 即可.
+
+2. 首选的方式, 是在部署目录内编辑对应用户文件, 然后, 重新部署生效.
+   例如:  添加项目下文件 `router/opt/etc/user_domain_name_blocklist.txt`,
+   然后运行:  ./ss+dnsmasq+dnscrypt admin@router.asus.com 重新部署,
+   会将用户的数据同步到路由器, 同时也会下载最新的线上 `IP白名单` 和 `域名白名单`
 
 ## 感谢
 
