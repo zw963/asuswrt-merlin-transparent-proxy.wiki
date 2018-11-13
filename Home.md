@@ -358,7 +358,7 @@ pkg.entware.net
 www.baidu.com # 我不想让别人通过我的路由器访问百度
 ```
 
-### 用户 GFW名单: (仅限于国外 IP 渔民, 国内 IP 无效, 该域名强制走代理)
+### 用户 GFW名单: (仅限于国外 IP 的域名, 国内 IP 无效, 强制该域名走代理)
 ```
 ╰─ $ cat router/opt/etc/user_domain_name_gfwlist.txt 
 slackware.com
