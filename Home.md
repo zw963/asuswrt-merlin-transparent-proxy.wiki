@@ -397,14 +397,14 @@ dnsmasq: syntax check OK.
 iptables: Chain already exists.
 ```
 
-### 让用户脚本生效
+### 让用户自定义名单生效的两种方式
 
-1. 直接在路由器内 /opt/etc 下更改(或创建), 改完后手动运行 `/opt/etc/patch_router` 即可.
+1. 直接在路由器内 /opt/etc 下 编辑/创建 所需的用户名单, 改完后运行 `/opt/etc/patch_router` 即可.
 
-2. 首选的方式, 是在部署目录内编辑对应用户文件, 然后, 重新部署生效.
-   例如:  添加项目下文件 `router/opt/etc/user_domain_name_blocklist.txt`,
-   然后运行:  ./ss+dnsmasq+dnscrypt admin@router.asus.com 重新部署,
-   会将用户的数据同步到路由器, 同时也会下载最新的线上 `IP白名单` 和 `域名白名单`
+2. **首选** 的方式, 是在 宿主机部署目录内 编辑/创建 用户名单, 然后重新部署同步到路由器.
+   例如:  添加部署目录文件 `router/opt/etc/user_domain_name_blocklist.txt`,
+   然后运行:  `./ss+dnsmasq+dnscrypt admin@router.asus.com` 重新部署,
+   会将用户的数据同步到路由器, 同时也会下载最新的 `IP白名单` 和 `域名白名单`.
 
 ## 感谢
 
