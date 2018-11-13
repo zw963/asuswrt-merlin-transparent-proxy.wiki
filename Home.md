@@ -337,7 +337,7 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 
 ## 用户自定义功能
 
-### 添加 IP 白名单:
+### 添加 IP 白名单: (国内的 IP)
 
 ```
 ╰─ $ cat router/opt/etc/user_ip_whitelist.txt 
@@ -345,17 +345,23 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 # 151.101.72.133 # 这一行被注释掉了.
 ```
 
-### 添加域名白名单
+### 添加域名白名单 (国内的域名)
 ```
 ╰─ $ cat router/opt/etc/user_domain_name_whitelist.txt 
 pkg.entware.net
 # raw.githubusercontent.com
 ```
 
-### 网址过滤功能: (你认为应该被 blocked 的域名放入这里)
+### 网址过滤功能: (应该被 blocked 的域名, 访问被拒绝)
 ```
 ╰─ $ cat router/opt/etc/user_domain_name_blocklist.txt 
 www.baidu.com # 我不想让别人通过我的路由器访问百度
+```
+
+### 用户 GFW名单: (仅限于国外 IP 渔民, 国内 IP 无效, 该域名强制走代理)
+```
+╰─ $ cat router/opt/etc/user_domain_name_gfwlist.txt 
+slackware.com
 ```
 
 ### 连接到远程 dnscrypt 服务器 配置文件
