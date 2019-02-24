@@ -15,7 +15,6 @@ __Last updated on 2018/11/01__
 采用 OpenWRT 的路由器(支持 Entware 包管理)，经过简单的 hack, 应该也可以完美工作，因为思路是一样的。
 
 ## 需求
-- ss+dnsmasq+udprelay 需要 tproxy 支持，要求梅林固件版本不低于： 380.68+，其他部署方式不需要。
 - opkg 路由器包管理系统, [Entware-ng](https://github.com/Entware-ng/Entware-ng)
 - 可以登陆路由器的 ssh 客户端。
 - 一定的 CLI 操作能力。
@@ -24,7 +23,7 @@ __Last updated on 2018/11/01__
 
 ### 寻找一个 U 盘，容量不限，格式化这个 U 盘到 ext3 分区。
 
-以 Linux 下为例： 你的 U 盘驱动器在 Linux 的设备为 /dev/sdd1
+以 Linux 下为例： 你的 U 盘驱动器在路由器的设备号为 /dev/sdd1
 
 __注意!! 以下操作需谨慎，确保指定正确的设备，因为这是格式化操作，因不了解危险性，造成的任何数据丢失，本教程不承担责任！__
 
@@ -129,7 +128,7 @@ $ touch router/opt/etc/shadowsocks.json
 使用编辑器打开 shadowsocks.json, 内容示例如下.
 
 ```json
-// 这只是一个例子, 如果你要复制修改, 麻烦先手动删除所有 // 开头的注释!
+// 这只是一个例子, 如果你要复制作为模板, 先手动删除所有 // 开头的注释!
 {
 "server":"123.123.123.123",     // 这是你国外服务器地址(服务器上应该运行一个 shadowsocks server)
 "server_port": 12345,           // ss-server 监听的端口
@@ -145,23 +144,11 @@ $ touch router/opt/etc/shadowsocks.json
 
 此时有以下几个选择：
 
-- [ss+dnsmasq+udprelay](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Budprelay) (RC-AC68U 以上支持)，只需要 ss-redir 一个命令自己全部搞定，但据网友反馈，可能存在 DNS 污染，不够稳定。
-- [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt) DNS 请求全部加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U）也工作的很好, 首选方案.
+- [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt) DNS 请求全部加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U）唯一工作方案.
   前提是你必须在远程 VPS 上架设 dnscrypt server, 详见 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
   你也可以使用一些免费的 dnscrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
-- [ss+chinadns](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bchinadns) 和 [ss+chinadns+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bchinadns%2Bdnscrypt) 方案基本不再维护, 此方案比较省流量，但据网友反应，也存在 DNS 污染，
-- 及访问国外某些未被墙的网站速度比较慢的问题。
                
-作者主要用 ss+dnsmasq+dnscrypt，其他方案不保证一直可用.
-
 __请注意: 下面的步骤是在你的宿主机(工作电脑上)的命令行下操作, 执行之前确保使用 ssh 可以正确登录路由器.__ 
-
-
-```sh
-$ ./ss+dnsmasq+dnscrypt admin@192.168.50.1
-```
-
-或
 
 ```sh
 $ ./ss+dnsmasq+dnscrypt admin@router.asus.com
@@ -319,7 +306,7 @@ $: ssh admin@router.asus.com /opt/etc/toggle_proxy.sh disable
 
 如果你不想配置 SSH 自动登录, 又对这个脚本做了什么不太放心, 你可以选择手动部署.
 
-1. 打开 [脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Budprelay)，尝试搞明白那些命令在干什么。
+1. 打开 [脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt)，尝试搞明白那些命令在干什么。
 2. ssh 登录路由器。
 2. 手动一行一行的粘帖(或手敲)命令执行.
 
@@ -332,8 +319,6 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 
 1. 请拔掉 U 盘后, 重启路由器, 如果可以进入管理界面, 格式化 jffs 分区重来.
 2. 点按路由器的重置按钮(按住不放几秒钟), 重置整个路由器.
-
-
 
 ## 用户自定义功能
 
@@ -355,7 +340,7 @@ pkg.entware.net
 ### 网址过滤功能: (应该被 blocked 的域名, 访问被拒绝)
 ```
 ╰─ $ cat router/opt/etc/user_domain_name_blocklist.txt 
-www.baidu.com # 我不想让别人通过我的路由器访问百度
+www.baidu.com # 我不想访问百度
 ```
 
 ### 用户 GFW名单: (仅限于国外 IP 的域名, 国内 IP 无效, 强制该域名走代理)
@@ -381,6 +366,10 @@ provider_key='3750:AED7:CEAB:DA91:137A:AFCD:3330:AEAA:2FEB:22AB:07FB:KVCE:3E72:3
 最后路由器中运行 /opt/etc/patch_router 让更改生效.
 
 或者使用提供的切换脚本方便在多个账号之间切换.
+
+放入多个配置文件到 /opt/etc/, 文件名必须是 shadowsocks, 扩展名随意.
+
+例如:
 
 ```sh
 admin@RT-AC5300-5E70:/tmp/mnt/sda1/entware/etc# ls -l shadowsocks*
@@ -430,10 +419,7 @@ iptables: Chain already exists.
 
 ## 其他
 
-新增服务器端 [Shadowsocks部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/deploy_ss_to_vps), 方便不会在服务器上配置 Shadowsocks 的网友.
-
-本脚本应该在 Centos 7 与 Ubuntu 16.04 下完美工作.
-这个版本的 shadowsocks-libev 依赖 mbedtls, Ubuntu 14.04 没有提供这个包, 因此不在考虑之列.
+新增服务器端 [Shadowsocks部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/deploy_ss_to_vps), 方便不会在服务器上配置 Shadowsocks 的网友, 本脚本应该在 Centos 7 与 Ubuntu 16.04 下完美工作.
 
 操作步骤如下:
 
