@@ -147,11 +147,18 @@ $ touch router/opt/etc/shadowsocks.json
 - [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt) DNS 请求全部加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U）唯一工作方案.
   前提是你必须在远程 VPS 上架设 dnscrypt server, 详见 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
   你也可以使用一些免费的 dnscrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
-               
+
+- [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt2) 更加现代版本的 dnscrypt-proxy2, 需要 ARM 架构的机器支持. 例如: AC68U, AC87U 及更新的路由器, 好处是, 这个无需自建 dnscrypt-proxy server, 而是使用 `红鱼DNS` 做 DNS 服务.
+
 __请注意: 下面的步骤是在你的宿主机(工作电脑上)的命令行下操作, 执行之前确保使用 ssh 可以正确登录路由器.__ 
 
 ```sh
 $ ./ss+dnsmasq+dnscrypt admin@router.asus.com
+```
+或
+
+```sh
+$ ./ss+dnsmasq+dnscrypt2 admin@router.asus.com
 ```
 
 下面是 ss+dnsmasq+dnscrypt 安装成功输出示例, 供部署参考.
