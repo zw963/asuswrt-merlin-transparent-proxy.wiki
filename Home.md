@@ -15,9 +15,9 @@ __Last updated on 2019/05/05__
 ## 需求
 
 - 你的路由器支持 opkg 路由器包管理系统, [Entware-ng](https://github.com/Entware-ng/Entware-ng)
-- 在宿主机使用 ssh 登陆路由器。见[初始化 jffs](#初始化 jffs) 如何开启 ssh 登陆。
+- 在宿主机使用 ssh 登陆路由器。见[初始化 jffs](#初始化-jffs) 如何开启 ssh 登陆。
 - 一定的 CLI 操作能力。
-- 一台可以访问自由网络的 VPS 服务器.
+- 一台可以访问自由网络的 VPS 服务器, 并且已经部署 Shadowsocks server. （如果不知道如何部署，见 [deploy ss](#deploy_ss_to_vps)
 
 ## 初始化 Entware-ng
 
