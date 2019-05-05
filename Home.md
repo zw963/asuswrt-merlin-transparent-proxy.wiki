@@ -18,6 +18,7 @@ __Last updated on 2019/05/05__
 - 在宿主机使用 ssh 登陆路由器。见 [初始化 jffs](#初始化-jffs) 如何开启 ssh 登陆。
 - 一定的 CLI 操作能力。
 - 可以访问自由网络的 VPS, 并且已经部署 Shadowsocks server.（如果不知道如何部署，见 [deploy ss](#deploy_ss_to_vps)
+- [可选] [自建 dnscrypt server](#deploy_dnscrypt_to_vps) 以提供更佳的 DNS 解析速度
 
 ## 初始化 Entware-ng
 
@@ -125,6 +126,8 @@ $ touch router/opt/etc/shadowsocks.json
   要求 VPS 上架设 dnscrypt server, 详见 [自建 dnscrypt server](#deploy_dnscrypt_to_vps)
 
 - [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt2) 同上， 但是使用 dnscrypt-proxy2, 需要 ARM 架构的机器支持（AC68U 或更新），脚本内置 (红鱼DNS)[https://www.rubyfish.cn/config-dnscrypt-proxy] 方案， 但为了较好的速度，这个也建议自建 dnscrypt server, 详见 [自建 dnscrypt server](#deploy_dnscrypt_to_vps)
+
+dnscrypt-proxy 自己也带了很多免费的 dnscrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
 
 __请注意: 下面的步骤是在你的宿主机(工作电脑上)的命令行下操作, 执行之前确保使用 ssh 可以正确登录路由器.__ 
 
@@ -405,6 +408,8 @@ iptables: Chain already exists.
 
 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
 
+[dnscrypt-server-docker](https://github.com/DNSCrypt/dnscrypt-server-docker)
+
 ## deploy_ss_to_vps
 
 新增服务器端 [Shadowsocks部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/deploy_ss_to_vps), 方便不会在服务器上配置 Shadowsocks 的网友, 本脚本应该在 Centos 7 与 Ubuntu 16.04 下完美工作.
@@ -434,8 +439,57 @@ $: rpm -ivh http://download.fedoraproject.org/pub/epel/epel-release-latest-7.noa
 
 新增服务器端 [dnscrypt-server 部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/master/deploy_dnscrypt_to_vps)
 
+### 手动使用 docker 命令安装
+如果你自己的 VPS 已经安装 docker, 请在 VPS 上执行
+
+```sh
+docker run -d \
+       --name=dnscrypt-server \
+       -p 22337:443/udp \
+       -p 22337:443/tcp \
+       jedisct1/dnscrypt-server \
+       init \
+       -N example_2.online \
+       -E 114.112.255.34:22337
+```
+
+如果你看到 docker 日志输出类似下面的结果：
+
+```
+Stamp for dnscrypt-proxy 2.x:
+  sdns://AQcAAAAAAAAAFDExNC4xMTIuMjU1Lnw5trngi1Ai_iKVLz4LuqqA9IDIuZG5zY3J5cHQtY2VydC5leGFtcGxlXzIub25saW5l
+```
+
+则表示已经成功.
+
+替换路由器内的 /opt/etc/dnscrypt-proxy.toml 为如下内容：
+
+```
+server_names = ['myserver', 'ea-dns.rubyfish.cn', 'uw-dns.rubyfish.cn']
+listen_addresses = ['127.0.0.1:65053']
+tls_cipher_suite = [52392, 49199]
+block_ipv6 = true
+
+[static]
+[static.'ea-dns.rubyfish.cn']
+stamp = 'sdns://AgQAAAAAAAAADzExNS4xNTkuMTU0LjIyNgAPZG5zLnJ1YnlmaXNoLmNuCi9kbnMtcXVlcnk'
+
+[static.'uw-dns.rubyfish.cn']
+stamp = 'sdns://AgQAAAAAAAAADDQ3Ljk5LjE2NS4zMQAPZG5zLnJ1YnlmaXNoLmNuCi9kbnMtcXVlcnk'
+
+[static.'my-server']
+stamp = 'sdns://AQcAAAAAAAAAFDExNC4xMTIuMjU1Lnw5trngi1Ai_iKVLz4LuqqA9IDIuZG5zY3J5cHQtY2VydC5leGFtcGxlXzIub25saW5l'
+```
+
+优先使用你自己的 dnscrypt-server, 如果出现故障，将红鱼作为备用。
+
+### 自动使用 docker 命令安装
+如果你不确定， 请尝试使用一键部署脚本，尝试在 VPS 安装 docker 并启动 dnscrypt-server
+
 ```sh
 $: ./deploy_dnscrypt_to_vps root@123.123.123.123
 ```
+
+或尝试使用另一替代方案 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)。
 
 
