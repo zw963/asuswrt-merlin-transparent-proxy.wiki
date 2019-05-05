@@ -17,8 +17,8 @@ __Last updated on 2019/05/05__
 - 你的路由器支持 opkg 路由器包管理系统, [Entware-ng](https://github.com/Entware-ng/Entware-ng)
 - 在宿主机使用 ssh 登陆路由器。见 [初始化 jffs](#初始化-jffs) 如何开启 ssh 登陆。
 - 一定的 CLI 操作能力。
-- 可以访问自由网络的 VPS, 并且已经部署 Shadowsocks server.（如果不知道如何部署，见 [自建 shadowsocks server](#deploy_ss_to_vps)
-- [可选] [自建 dnscrypt server](#deploy_dnscrypt_to_vps) 以提供更佳的 DNS 解析速度
+- 可以访问自由网络的 VPS, 并且已经部署 Shadowsocks server.（如果不知道如何部署，见 [自建 Shadowsocks server](#deploy_shadowsocks_server_to_my_vps)
+- [可选] [自建 DNScrypt server](#deploy_dnscrypt_server_to_my_vps) 以提供更佳的 DNS 解析速度
 
 ## 初始化 Entware-ng
 
@@ -122,12 +122,12 @@ $ touch router/opt/etc/shadowsocks.json
 
 此时有以下几个选择：
 
-- [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt) DNS 加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U 或更早）唯一工作方案.
-  要求 VPS 上架设 dnscrypt server, 详见 [自建 dnscrypt server](#deploy_dnscrypt_to_vps)
+- [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/ss%2Bdnsmasq%2Bdnscrypt) DNS 加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U 或更早）唯一工作方案.
+  要求 VPS 上架设 DNScrypt server, 详见 [自建 DNScrypt server](#deploy_dnscrypt_server_to_vps)
 
-- [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt2) 同上， 但是使用 dnscrypt-proxy2, 需要 ARM 架构的机器支持（AC68U 或更新），脚本内置 (红鱼DNS)[https://www.rubyfish.cn/config-dnscrypt-proxy] 方案， 但为了较好的速度，这个也建议自建 dnscrypt server, 详见 [自建 dnscrypt server](#deploy_dnscrypt_to_vps)
+- [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/ss%2Bdnsmasq%2Bdnscrypt2) 同上， 但是使用 dnscrypt-proxy2, 需要 ARM 架构的机器支持（AC68U 或更新），脚本内置 (红鱼DNS)[https://www.rubyfish.cn/config-dnscrypt-proxy] 方案， 但为了较好的速度，这个也建议自建 DNScrypt server, 详见 [自建 dnscrypt server](#deploy_dnscrypt_server_to_vps)
 
-dnscrypt-proxy 自己也带了很多免费的 dnscrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
+dnscrypt-proxy package 自带很多免费的 DNScrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
 
 __请注意: 下面的步骤是在你的宿主机(工作电脑上)的命令行下操作, 执行之前确保使用 ssh 可以正确登录路由器.__ 
 
@@ -336,7 +336,7 @@ www.baidu.com # 我不想访问百度
 slackware.com
 ```
 
-### 连接到远程 dnscrypt 服务器.
+### 连接到远程 DNScrypt server 服务器.
 
 #### 1. dnscrypt-proxy2
 
@@ -406,9 +406,9 @@ iptables: Chain already exists.
 
 [Entware-ng](https://github.com/Entware-ng/Entware-ng)
 
-[dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
+[DNScrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
 
-[dnscrypt-server-docker](https://github.com/DNSCrypt/dnscrypt-server-docker)
+[DNScrypt-server-docker](https://github.com/DNSCrypt/dnscrypt-server-docker)
 
 ## Deploy Shadowsocks server to my VPS
 
@@ -435,9 +435,9 @@ $: rpm -ivh http://download.fedoraproject.org/pub/epel/epel-release-latest-7.noa
 有问题, 提 issue, 会不定期解决.
 
 
-## Deploy dnscrypt server to my VPS
+## Deploy DNScrypt server to my VPS
 
-新增服务器端 [dnscrypt-server 部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/master/deploy_dnscrypt_to_vps)
+新增服务器端 [DNScrypt-server 部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/master/deploy_dnscrypt_to_vps)
 
 ### 手动使用 docker 命令安装
 如果你自己的 VPS 已经安装 docker, 请在 VPS 上执行
