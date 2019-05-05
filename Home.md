@@ -1,6 +1,6 @@
 # 使用华硕 merlin 架设透明代理
 
-__Last updated on 2018/11/01__
+__Last updated on 2019/05/05__
 
 ## 目的
 使用 `白名单` 方式，通过维护一份国内 IP/Domain 列表，实现自动翻墙的透明代理，为合理的科学上网提供便利。
@@ -10,9 +10,7 @@ __Last updated on 2018/11/01__
 本文基于网络上大量资料整理，此不一一列举，没有大量网友的无私分享，就不会有这个文章。
 
 本部署脚本最早基于华硕(ASUS) RT-AC66U，但在基于 ARM 架构的 RT-AC87U、RT-5300 上也可以运行。 
-应该适合于任何支持 Entware 包管理的 Merlin(梅林) 路由器。
-
-采用 OpenWRT 的路由器(支持 Entware 包管理)，经过简单的 hack, 应该也可以完美工作，因为思路是一样的。
+经过简单的 hack, 应该适用于任何支持 Entware 包管理的路由器, 因为思路是一样的。
 
 ## 需求
 - opkg 路由器包管理系统, [Entware-ng](https://github.com/Entware-ng/Entware-ng)
@@ -36,7 +34,7 @@ __注意!! 以下操作需谨慎，确保指定正确的设备，因为这是格
 将 U 盘插入到路由器 U 口上，然后登陆路由器，按照以下提示操作：
 
 1. 系统管理 => 系统设置
-2. ``Format JFFS partition at next boot` 选择 `是`。
+2. ``Format JFFS partition at next boot`` 选择 `是`。
 3. ``Enable JFFS custom scripts and configs`` 选择 `是`。
 4. ``Enable SSH`` 选择 `LAN+WAN`, 或者 `LAN` 如果你只想通过网线联网时, 才登录 ssh.
 5. 如果希望无密码登陆，``SSH Authentication key``, 将你的 ``ssh公钥`` 粘帖到这里, 不懂啥是公钥, 请自行百度.
@@ -86,29 +84,6 @@ Info:  Looking for available partitions...
 ```sh
 $: curl -L https://github.com/zw963/asuswrt-merlin-transparent-proxy/archive/master.zip > transparent-proxy.zip
 $: unzip transparent-proxy.zip
-
-Archive:  transparent-proxy.zip
-ee43fd6ad2aa2e890b7f792c309fa5e270442676
-creating: asuswrt-merlin-transparent-proxy-master/
-inflating: asuswrt-merlin-transparent-proxy-master/.gitignore  
-inflating: asuswrt-merlin-transparent-proxy-master/LICENSE  
-inflating: asuswrt-merlin-transparent-proxy-master/README.md  
-creating: asuswrt-merlin-transparent-proxy-master/functions/
-inflating: asuswrt-merlin-transparent-proxy-master/functions/deploy_start.sh  
-inflating: asuswrt-merlin-transparent-proxy-master/generate_dns  
-creating: asuswrt-merlin-transparent-proxy-master/route/
-creating: asuswrt-merlin-transparent-proxy-master/router/opt/
-creating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/
-creating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/dnsmasq.d/
-extracting: asuswrt-merlin-transparent-proxy-master/router/opt/etc/dnsmasq.d/foreign_domains.conf  
-creating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/init.d/
-inflating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/init.d/S22ss-tunnel  
-inflating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/iptables.sh  
-inflating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/patch_router  
-inflating: asuswrt-merlin-transparent-proxy-master/router/opt/etc/restart_dnsmasq  
-inflating: asuswrt-merlin-transparent-proxy-master/ss+dnsmasq  
-inflating: asuswrt-merlin-transparent-proxy-master/ss+dnsmasq+chinadns  
-
 ```
 
 ### 新增你的 shadowsocks.json 配置脚本
@@ -132,10 +107,10 @@ $ touch router/opt/etc/shadowsocks.json
 {
 "server":"123.123.123.123",     // 这是你国外服务器地址(服务器上应该运行一个 shadowsocks server)
 "server_port": 12345,           // ss-server 监听的端口
-"local_address":"192.168.1.1",  // 确保这个地址设为你的路由器 ip 地址
+"local_address":"192.168.50.1",  // 确保这个地址设为你的路由器 ip 地址
 "local_port": 1080,             // 无需更改
 "password": "yours_password",   // ss-server 上设定的密码.
-"timeout":600,                  // 不用改
+"timeout": 30,                  // 不用改
 "method":"aes-256-cfb"          // ss-server 上设定的加密方式
 }
 ```
@@ -144,11 +119,10 @@ $ touch router/opt/etc/shadowsocks.json
 
 此时有以下几个选择：
 
-- [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt) DNS 请求全部加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U）唯一工作方案.
-  前提是你必须在远程 VPS 上架设 dnscrypt server, 详见 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
-  你也可以使用一些免费的 dnscrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
+- [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt) DNS 加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U 或更早）唯一工作方案.
+  要求 VPS 上架设 dnscrypt server, 详见 [自建 dnscrypt server](## deploy_dnscrypt_to_vps)
 
-- [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt2) 更加现代版本的 dnscrypt-proxy2, 需要 ARM 架构的机器支持. 例如: AC68U, AC87U 及更新的路由器, 好处是, 这个无需自建 dnscrypt-proxy server, 而是使用 `红鱼DNS` 做 DNS 服务.
+- [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt2) 同上， 但是使用 dnscrypt-proxy2, 需要 ARM 架构的机器支持（AC68U 或更新），脚本内置 (红鱼DNS)[https://www.rubyfish.cn/config-dnscrypt-proxy] 方案， 但为了较好的速度，这个也建议自建 dnscrypt server, 详见 [自建 dnscrypt server](## deploy_dnscrypt_to_vps)
 
 __请注意: 下面的步骤是在你的宿主机(工作电脑上)的命令行下操作, 执行之前确保使用 ssh 可以正确登录路由器.__ 
 
@@ -329,20 +303,21 @@ __如果部署出现问题，可以选择以下步骤进行恢复:__
 
 ## 用户自定义功能
 
-### 添加 IP 白名单: (国内的 IP)
+### 添加 IP 白名单: (希望绕过代理，直连的 IP)
 
 ```
 ╰─ $ cat router/opt/etc/user_ip_whitelist.txt 
 81.4.123.217 # 这个 ip 我希望直连
-# 151.101.72.133 # 这一行被注释掉了.
 ```
 
-### 添加域名白名单 (国内的域名)
+### 添加 Domain name 白名单 (希望绕过代理，直连的域名)
 ```
 ╰─ $ cat router/opt/etc/user_domain_name_whitelist.txt 
 pkg.entware.net
-# raw.githubusercontent.com
 ```
+
+注意： 如果你希望通过直连来提高访问某个国外网站的速度，你应该同时
+IP 和 Domain name 白名单。
 
 ### 网址过滤功能: (应该被 blocked 的域名, 访问被拒绝)
 ```
@@ -356,7 +331,13 @@ www.baidu.com # 我不想访问百度
 slackware.com
 ```
 
-### 连接到远程 dnscrypt 服务器 配置文件
+### 连接到远程 dnscrypt 服务器.
+
+#### 对于较新的 dnscrypt-proxy2
+
+可以直接使用.
+
+#### 对于 dnscrypt-proxy
 
 ```
 ╰─ $ cat router/opt/etc/dnscrypt-proxy.sh 
@@ -399,14 +380,12 @@ dnsmasq: syntax check OK.
 iptables: Chain already exists.
 ```
 
-### 让用户自定义名单生效的两种方式
+### 路由器上的用户自定义名单重新部署后，消失了！
 
-1. 直接在路由器内 /opt/etc 下 编辑/创建 所需的用户名单, 改完后运行 `/opt/etc/patch_router` 即可.
+应该直接避免直接在路由器内 /opt/etc 下 编辑/创建 所需的用户名单。
 
-2. **首选** 的方式, 是在 宿主机部署目录内 编辑/创建 用户名单, 然后重新部署同步到路由器.
-   例如:  添加部署目录文件 `router/opt/etc/user_domain_name_blocklist.txt`,
-   然后运行:  `./ss+dnsmasq+dnscrypt admin@router.asus.com` 重新部署,
-   会将用户的数据同步到路由器, 同时也会下载最新的 `IP白名单` 和 `域名白名单`.
+首选的方式是，在你的宿主机创建名单文件， 然后通过部署命令，自动同步到路由器。
+
 
 ## 感谢
 
@@ -424,9 +403,10 @@ iptables: Chain already exists.
 
 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
 
-## 其他
+## deploy_ss_to_vps
 
-新增服务器端 [Shadowsocks部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/deploy_ss_to_vps), 方便不会在服务器上配置 Shadowsocks 的网友, 本脚本应该在 Centos 7 与 Ubuntu 16.04 下完美工作.
+新增服务器端 [Shadowsocks部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/deploy_ss_to_vps), 方便不会在服务器上配置 Shadowsocks 的网友, 本脚本应该在 Centos 7 与 Ubuntu 16.04 下完美工作.
+欢迎测试和 [提 issue](https://github.com/zw963/asuswrt-merlin-transparent-proxy/issues/new).
 
 操作步骤如下:
 
@@ -446,3 +426,14 @@ $: rpm -ivh http://download.fedoraproject.org/pub/epel/epel-release-latest-7.noa
 然后重新运行部署脚本.
 
 有问题, 提 issue, 会不定期解决.
+
+
+## deploy_dnscrypt_to_vps
+
+新增服务器端 [dnscrypt-server 部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/master/deploy_dnscrypt_to_vps)
+
+```sh
+$: ./deploy_dnscrypt_to_vps root@123.123.123.123
+```
+
+
