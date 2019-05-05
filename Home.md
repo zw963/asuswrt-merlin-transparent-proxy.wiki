@@ -338,11 +338,11 @@ slackware.com
 
 ### 连接到远程 dnscrypt 服务器.
 
-#### 对于较新的 dnscrypt-proxy2
+#### 1. dnscrypt-proxy2
 
 可以直接使用.
 
-#### 对于 dnscrypt-proxy
+#### 2. dnscrypt-proxy
 
 ```
 ╰─ $ cat router/opt/etc/dnscrypt-proxy.sh 
@@ -410,7 +410,7 @@ iptables: Chain already exists.
 
 [dnscrypt-server-docker](https://github.com/DNSCrypt/dnscrypt-server-docker)
 
-## deploy_ss_to_vps
+## Deploy Shadowsocks server to my VPS
 
 新增服务器端 [Shadowsocks部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/deploy_ss_to_vps), 方便不会在服务器上配置 Shadowsocks 的网友, 本脚本应该在 Centos 7 与 Ubuntu 16.04 下完美工作.
 欢迎测试和 [提 issue](https://github.com/zw963/asuswrt-merlin-transparent-proxy/issues/new).
@@ -435,7 +435,7 @@ $: rpm -ivh http://download.fedoraproject.org/pub/epel/epel-release-latest-7.noa
 有问题, 提 issue, 会不定期解决.
 
 
-## deploy_dnscrypt_to_vps
+## Deploy dnscrypt server to my VPS
 
 新增服务器端 [dnscrypt-server 部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/master/deploy_dnscrypt_to_vps)
 
