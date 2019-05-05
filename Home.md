@@ -17,7 +17,7 @@ __Last updated on 2019/05/05__
 - 你的路由器支持 opkg 路由器包管理系统, [Entware-ng](https://github.com/Entware-ng/Entware-ng)
 - 在宿主机使用 ssh 登陆路由器。见 [初始化 jffs](#初始化-jffs) 如何开启 ssh 登陆。
 - 一定的 CLI 操作能力。
-- 可以访问自由网络的 VPS, 并且已经部署 Shadowsocks server.（如果不知道如何部署，见 [deploy ss](#deploy_ss_to_vps)
+- 可以访问自由网络的 VPS, 并且已经部署 Shadowsocks server.（如果不知道如何部署，见 [自建 shadowsocks server](#deploy_ss_to_vps)
 - [可选] [自建 dnscrypt server](#deploy_dnscrypt_to_vps) 以提供更佳的 DNS 解析速度
 
 ## 初始化 Entware-ng
@@ -481,7 +481,7 @@ stamp = 'sdns://AgQAAAAAAAAADDQ3Ljk5LjE2NS4zMQAPZG5zLnJ1YnlmaXNoLmNuCi9kbnMtcXVl
 stamp = 'sdns://AQcAAAAAAAAAFDExNC4xMTIuMjU1Lnw5trngi1Ai_iKVLz4LuqqA9IDIuZG5zY3J5cHQtY2VydC5leGFtcGxlXzIub25saW5l'
 ```
 
-优先使用你自己的 dnscrypt-server, 如果出现故障，将红鱼作为备用。
+优先使用你自己的 dnscrypt server, 如果出现故障，将红鱼作为备用。
 
 ### 自动使用 docker 命令安装
 如果你不确定， 请尝试使用一键部署脚本，尝试在 VPS 安装 docker 并启动 dnscrypt-server
