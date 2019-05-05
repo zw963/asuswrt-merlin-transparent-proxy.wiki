@@ -125,7 +125,7 @@ $ touch router/opt/etc/shadowsocks.json
 - [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/ss%2Bdnsmasq%2Bdnscrypt) DNS 加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U 或更早）唯一工作方案.
   要求 VPS 上架设 DNScrypt server, 详见 [自建 DNScrypt server](#deploy-dnscrypt-server-to-my-vps)
 
-- [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/ss%2Bdnsmasq%2Bdnscrypt2) 同上， 但是使用 dnscrypt-proxy2, 需要 ARM 架构的机器支持（AC68U 或更新），脚本内置 (红鱼DNS)[https://www.rubyfish.cn/config-dnscrypt-proxy] 方案， 但为了较好的速度，这个也建议自建 DNScrypt server, 详见 [自建 dnscrypt server](#deploy-dnscrypt-server-to-my-vps)
+- [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/ss%2Bdnsmasq%2Bdnscrypt2) 同上， 但是使用 dnscrypt-proxy2, 需要 ARM 架构的机器支持（AC68U 或更新），脚本内置 [红鱼DNS](https://www.rubyfish.cn/config-dnscrypt-proxy) 方案， 但为了较好的速度，这个也建议自建 DNScrypt server, 详见 [自建 dnscrypt server](#deploy-dnscrypt-server-to-my-vps)
 
 dnscrypt-proxy package 自带很多免费的 DNScrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
 
