@@ -13,9 +13,11 @@ __Last updated on 2019/05/05__
 经过简单的 hack, 应该适用于任何支持 Entware 包管理的路由器, 因为思路是一样的。
 
 ## 需求
-- opkg 路由器包管理系统, [Entware-ng](https://github.com/Entware-ng/Entware-ng)
-- 可以登陆路由器的 ssh 客户端。
+
+- 你的路由器支持 opkg 路由器包管理系统, [Entware-ng](https://github.com/Entware-ng/Entware-ng)
+- 在宿主机使用 ssh 登陆路由器。见[初始化 jffs](#初始化 jffs) 如何开启 ssh 登陆。
 - 一定的 CLI 操作能力。
+- 一台可以访问自由网络的 VPS 服务器.
 
 ## 初始化 Entware-ng
 
@@ -120,9 +122,9 @@ $ touch router/opt/etc/shadowsocks.json
 此时有以下几个选择：
 
 - [ss+dnsmasq+dnscrypt](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt) DNS 加密传输，可有效防止 DNS 投毒，老的 MIPS 架构路由器（AC66U 或更早）唯一工作方案.
-  要求 VPS 上架设 dnscrypt server, 详见 [自建 dnscrypt server](##deploy_dnscrypt_to_vps)
+  要求 VPS 上架设 dnscrypt server, 详见 [自建 dnscrypt server](#deploy_dnscrypt_to_vps)
 
-- [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt2) 同上， 但是使用 dnscrypt-proxy2, 需要 ARM 架构的机器支持（AC68U 或更新），脚本内置 (红鱼DNS)[https://www.rubyfish.cn/config-dnscrypt-proxy] 方案， 但为了较好的速度，这个也建议自建 dnscrypt server, 详见 [自建 dnscrypt server](##deploy_dnscrypt_to_vps)
+- [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.3.6/ss%2Bdnsmasq%2Bdnscrypt2) 同上， 但是使用 dnscrypt-proxy2, 需要 ARM 架构的机器支持（AC68U 或更新），脚本内置 (红鱼DNS)[https://www.rubyfish.cn/config-dnscrypt-proxy] 方案， 但为了较好的速度，这个也建议自建 dnscrypt server, 详见 [自建 dnscrypt server](#deploy_dnscrypt_to_vps)
 
 __请注意: 下面的步骤是在你的宿主机(工作电脑上)的命令行下操作, 执行之前确保使用 ssh 可以正确登录路由器.__ 
 
