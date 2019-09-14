@@ -1,6 +1,6 @@
 # 使用华硕 merlin 架设透明代理
 
-__Last updated on 2019/05/05__
+__Last updated on 2019/09/14__
 
 ## 目的
 使用 `白名单` 方式，通过维护一份国内 IP/Domain 列表，实现自动翻墙的透明代理，为合理的科学上网提供便利。
@@ -126,6 +126,8 @@ $ touch router/opt/etc/shadowsocks.json
   要求 VPS 上架设 DNScrypt server, 详见 [自建 DNScrypt server](#deploy-dnscrypt-server-to-my-vps)
 
 - [ss+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/ss%2Bdnsmasq%2Bdnscrypt2) 同上， 但是使用 dnscrypt-proxy2, 需要 ARM 架构的机器支持（AC68U 或更新），脚本内置 [红鱼DNS](https://www.rubyfish.cn/config-dnscrypt-proxy) 方案， 但为了较好的速度，这个也建议自建 DNScrypt server, 详见 [自建 dnscrypt server](#deploy-dnscrypt-server-to-my-vps)
+
+- [v2ray+dnsmasq+dnscrypt2](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/master/v2ray%2Bdnsmasq%2Bdnscrypt2), 使用 v2ray 取代了 shadowsocks, DNS 设置同上。
 
 dnscrypt-proxy package 自带很多免费的 DNScrypt server, 详情, 查看 dnscrypt-proxy 的介绍.
 
@@ -410,6 +412,8 @@ iptables: Chain already exists.
 
 [DNScrypt-server-docker](https://github.com/DNSCrypt/dnscrypt-server-docker)
 
+[V2ray 教程](https://toutyrater.github.io/)
+
 ## Deploy Shadowsocks server to my VPS
 
 新增服务器端 [Shadowsocks部署脚本](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/v0.5.4/deploy_ss_to_vps), 方便不会在服务器上配置 Shadowsocks 的网友, 本脚本应该在 Centos 7 与 Ubuntu 16.04 下完美工作.
@@ -491,5 +495,10 @@ $: ./deploy_dnscrypt_to_vps root@123.123.123.123
 ```
 
 或尝试使用另一替代方案 [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)。
+
+
+## Deploy V2ray+Shadowsocks server to my VPS
+
+[script](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/master/server/v2ray-server/deploy_v2ray%2Bss_to_vps)
 
 
