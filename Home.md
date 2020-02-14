@@ -501,4 +501,21 @@ $: ./deploy_dnscrypt_to_vps root@123.123.123.123
 
 [script](https://github.com/zw963/asuswrt-merlin-transparent-proxy/blob/master/server/v2ray-server/deploy_v2ray%2Bss_to_vps)
 
+## QA
+
+问： 您说的ssh公钥我在mac里面通过keygen生成，pub key我复制到路由器界面按照你wiki所说的系统设置的配置页面里，之后在terminal中使用ssh admin@192.168.50.1也是可以输入密码登录的，不知道这个方法是对的吗？还是我漏掉了什么？
+
+答：设定完公钥后，确保重启路由器，让公钥生效？
+
+问：部署直到 enabling_swap的时候就不动了。
+
+这一步的确比较慢。如果你路由器内存够大，不想开启 swap,可以注释掉下面三行代码
+
+# 打开swap
+# echo 'Enabling swap'
+# /opt/etc/enable_swap.sh
+# add_service post-mount '/opt/etc/enable_swap.sh'
+
+
+
 
