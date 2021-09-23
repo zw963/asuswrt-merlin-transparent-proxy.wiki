@@ -3,7 +3,7 @@
 __Last updated on 2019/09/14__
 
 ## 目的
-使用 `白名单` 方式，通过维护一份国内 IP/Domain 列表，实现自动翻墙的透明代理，为合理的科学上网提供便利。
+使用 `白名单` 方式，通过维护一份国内 IP/Domain 列表router ，实现自动翻墙的透明代理，为合理的科学上网提供便利。
 这个教程的唯一目的是为个人学习、及满足工作查资料的需要， __请不要在国内的公共社区或公共场合传播__，由此
 引发的不可预知的责任，本资源一概不承担，请见谅。
 
@@ -76,6 +76,9 @@ Info:  Looking for available partitions...
 此时选择 1 即可, 等待安装完成.
 
 如果运行 `opkg --version`, 返回对应的版本信息, 表示安装成功, `exit` 退出路由器.
+
+对于较新的路由器，梅林提供了 `amtm` 命令来初始化 entware、swap 文件等，请查看 [相关文档](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Entware)。
+
 
 ## 开始一键部署.
 
